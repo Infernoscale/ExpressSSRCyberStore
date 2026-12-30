@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+
+    <h1>Featured Products</h1>
+
+    <div>
+        <% products.forEach(function(product) { %>
+            <div>
+                <h3>
+                    <%= product.name %>
+                </h3>
+                <p>
+                    <%= product.description %>
+                </p>
+                <span>$<%= product.price.toFixed(2) %></span>
+                <br>
+                <a href="/order?product=<%= product.id %>">Buy Now</a>
+                <hr>
+            </div>
+            <% }); %>
+    </div>
+
+    <%- include('partials/footer') %>

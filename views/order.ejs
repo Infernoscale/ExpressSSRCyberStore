@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+    <h1>Place Your Order</h1>
+
+    <% if (message) { %>
+        <div>
+            <%= message %>
+        </div>
+        <div>
+            <a href="/">Continue Shopping</a>
+        </div>
+        <% } else { %>
+            <div>
+                <form action="/order" method="POST">
+                    <div>
+                        <label for="name">Full Name:</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    <br>
+                    <div>
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                    <br>
+                    <div>
+                        <label for="product">Select Product:</label>
+                        <select id="product" name="product" required>
+                            <option value="" disabled <%=!selectedProduct ? 'selected' : '' %>>-- Must Select a Product
+                                --</option>
+                            <option value="Neon Cyber Headset" <%=selectedProduct && selectedProduct.id===1 ? 'selected'
+                                : '' %>>Neon Cyber Headset - $199.99</option>
+                            <option value="Holographic Keyboard" <%=selectedProduct && selectedProduct.id===2
+                                ? 'selected' : '' %>>Holographic Keyboard - $149.50</option>
+                            <option value="Quantum Mouse" <%=selectedProduct && selectedProduct.id===3 ? 'selected' : ''
+                                %>>Quantum Mouse - $89.99</option>
+                            <option value="Data Stream Monitor" <%=selectedProduct && selectedProduct.id===4
+                                ? 'selected' : '' %>>Data Stream Monitor - $499.00</option>
+                        </select>
+                    </div>
+                    <br>
+                    <div>
+                        <label for="address">Shipping Address:</label>
+                        <textarea id="address" name="address" rows="4" required
+                            placeholder="123 Cyber Lane..."></textarea>
+                    </div>
+                    <br>
+                    <button type="submit">Submit Order</button>
+                </form>
+            </div>
+            <% } %>
+
+                <%- include('partials/footer') %>
